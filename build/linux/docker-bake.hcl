@@ -21,6 +21,11 @@ variable "BUILD_NUMBER" {
 }
 
 
+# The prebuilt core, see fetch-core.sh; empty to build core
+variable "CORE_PACKAGE" {
+  default = "./core-package"
+}
+
 variable "BUILD_ROOT" {
   default = "/package"
 }
@@ -67,6 +72,11 @@ variable "PUBLISHER_URL" {
 }
 
 variable "SUPPORT_MAIL" {
+  default = ""
+}
+
+# "DesktopEditors=<sha> core=<sha> ...", named in NOTICE; empty for local builds
+variable "BUILD_COMMITS" {
   default = ""
 }
 
@@ -136,11 +146,8 @@ target "desktop-linux" {
     desktop-common  = "oci-layout://../deploy/common:${TAG}"
     core-base       = "target:core-base"
     brand-icons   = "target:brand-icons"
+    core-package    = "${CORE_PACKAGE}"
   }
-  secret = [
-    "id=nextcloud_user,env=NEXTCLOUD_USER",
-    "id=nextcloud_pass,env=NEXTCLOUD_PASS",
-  ]
   cache-from = ["type=local,src=./.docker-cache/${REGISTRY}/desktop-linux"]
   cache-to   = ["type=local,dest=./.docker-cache/${REGISTRY}/desktop-linux,mode=max"]
 }
@@ -161,6 +168,7 @@ target "packages" {
     PUBLISHER_NAME = "${PUBLISHER_NAME}"
     PUBLISHER_URL  = "${PUBLISHER_URL}"
     SUPPORT_MAIL   = "${SUPPORT_MAIL}"
+    BUILD_COMMITS  = "${BUILD_COMMITS}"
   }
   contexts = {
     desktop-linux = "target:desktop-linux"
@@ -171,4 +179,20 @@ target "packages" {
   output = ["type=local,dest=./deploy/packages"]
 
   cache-from = ["type=local,src=./.docker-cache/${REGISTRY}/packages"]  # reuses builder cache
+}
+
+# ──────────────────────────────────────────────
+# APP-ONLY EXPORT TARGET (no packaging)
+# ──────────────────────────────────────────────
+
+### Exports only the runnable app tree (/desktopeditors) for local testing.
+### A tarball, because the local directory exporter can stall on the large
+### libcef.so; build.sh --no-package unpacks it to ./deploy/desktopeditors.
+target "desktop-app" {
+  dockerfile-inline = "FROM scratch\nCOPY --from=desktop-linux /desktopeditors /\n"
+  contexts = {
+    desktop-linux = "target:desktop-linux"
+  }
+
+  output = ["type=tar,dest=./deploy/desktopeditors.tar"]
 }

@@ -12,8 +12,8 @@ as a ZIP and an Inno Setup installer (optionally an MSI).
 ## Prerequisites
 
 - **Windows** with **Visual Studio 2022** including the C++ x64 toolset. The
-  build additionally needs the **MSVC v141 toolset**, the **Windows 10 SDK
-  (10.0.19041.0)**, and **ATL + MFC**. If you don't have those components,
+  build additionally needs the **MSVC v141 toolset**, the **Windows SDK
+  10.0.22621.0** (CEF needs at least 10.0.20348), and **ATL + MFC**. If you don't have those components,
   `build.ps1 -InstallDeps` can add them (see below).
 - **Cygwin** (parts of the native build shell out to its `bash`/`make`/`sh`).
 - **CMake**, **Ninja**, and native (non-Cygwin) **perl**, **python**, and **git**
@@ -81,8 +81,9 @@ location, so it works regardless of your current directory):
 
 In order: validate the repo layout → *(optional)* install dependencies →
 resolve the common payload → set up a deterministic `PATH` (native tools ahead of
-Cygwin) and import the MSVC environment → set up vcpkg → CMake configure (Ninja,
-Release, vcpkg toolchain, sccache if present) → build → install → overlay the
+Cygwin) and import the MSVC environment → set up vcpkg → build with
+`desktop-apps\scripts\build.ps1` (against the prebuilt core when the build
+cache has it, in `.build\`) → install → overlay the
 common payload → generate fonts (`allfontsgen`) and theme thumbnails
 (`allthemesgen`) → package (ZIP, Inno installer, optional MSI).
 

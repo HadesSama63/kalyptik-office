@@ -1,17 +1,16 @@
 diff --git a/win-linux/src/main.cpp b/win-linux/src/main.cpp
-index 74aea2161..12983d567 100644
+index c50ac088..343feef0 100644
 --- a/win-linux/src/main.cpp
 +++ b/win-linux/src/main.cpp
-@@ -40,6 +40,8 @@
- #include "chelp.h"
- #include "common/File.h"
+@@ -56,6 +56,7 @@
+ #include "cbrowserauth.h"
+ #include <QDir>
  #include <QStyleFactory>
-+#include <QDir>
 +#include <QFileInfo>
  #include <vector>
  #include <QGuiApplication>
  #include <QDebug>
-@@ -165,6 +167,13 @@ int main( int argc, char *argv[] )
+@@ -195,6 +196,13 @@ int main( int argc, char *argv[] )
          manager->m_oSettings.local_editors_path         = app_path + L"/editors/web-apps/apps/api/documents/index.html";
          manager->m_oSettings.system_templates_path      = app_path  + L"/converter/templates";
          manager->m_oSettings.additional_fonts_folder.push_back(app_path + L"/fonts");

@@ -1,8 +1,8 @@
 diff --git a/win-linux/CMakeLists.txt b/win-linux/CMakeLists.txt
-index b256bacdf..d34f76e2a 100644
+index 39a6c683..ad7dc340 100644
 --- a/win-linux/CMakeLists.txt
 +++ b/win-linux/CMakeLists.txt
-@@ -26,6 +26,9 @@ if(UNIX)
+@@ -38,6 +38,9 @@ if(UNIX)
      find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS DBus)
      add_definitions(-DLINUX -D_LINUX -D_WAYLAND)
  endif()
@@ -10,23 +10,33 @@ index b256bacdf..d34f76e2a 100644
 +    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Network)
 +endif()
  
- if(NOT TARGET hunspell-wrapper)
-     add_subdirectory(${CORE_ROOT_DIR}/Common/3dParty/hunspell/qt hunspell-wrapper)
-@@ -348,7 +351,8 @@ if(WIN32)
-     target_link_libraries(DesktopEditors PRIVATE
-         Qt6::CorePrivate
-         Qt6::GuiPrivate
--        Qt6::PrintSupportPrivate)
-+        Qt6::PrintSupportPrivate
-+        Qt${QT_VERSION_MAJOR}::Network)
- endif()
+ if(NOT TARGET hunspell_wrapper)
+     add_subdirectory(${CORE_ROOT_DIR}/Common/3dParty/hunspell/qt hunspell_wrapper)
+@@ -262,7 +265,8 @@ function(desktopeditors_add_dependencies target scope)
+         target_link_libraries(${target} ${scope}
+             Qt6::CorePrivate
+             Qt6::GuiPrivate
+-            Qt6::PrintSupportPrivate)
++            Qt6::PrintSupportPrivate
++            Qt${QT_VERSION_MAJOR}::Network)
+     endif()
  
- target_link_directories(DesktopEditors PRIVATE
+     target_link_directories(${target} ${scope}
+@@ -480,7 +484,8 @@ endif()
+ # qmltooling, designer, tls, generic and the eglfs/vnc/linuxfb platforms.
+ set(EO_QT_PLUGIN_DIRS imageformats iconengines multimedia)
+ if(WIN32)
+-    list(APPEND EO_QT_PLUGIN_DIRS styles)
++    # Kalyptik: tls/ for the HTTPS downloads of the integrated updater
++    list(APPEND EO_QT_PLUGIN_DIRS styles tls)
+     set(EO_QT_PLATFORM_PLUGINS qwindows.dll)
+ else()
+     list(APPEND EO_QT_PLUGIN_DIRS
 diff --git a/win-linux/src/cascapplicationmanagerwrapper.cpp b/win-linux/src/cascapplicationmanagerwrapper.cpp
-index ae52d2cf9..f61c7d4a3 100644
+index 047e1276..dcfa1a40 100644
 --- a/win-linux/src/cascapplicationmanagerwrapper.cpp
 +++ b/win-linux/src/cascapplicationmanagerwrapper.cpp
-@@ -12,6 +12,16 @@
+@@ -52,6 +52,16 @@
  #include <QJsonArray>
  #include <QProcess>
  #include <QScreen>
@@ -43,7 +53,7 @@ index ae52d2cf9..f61c7d4a3 100644
  #include <algorithm>
  #include <functional>
  
-@@ -135,6 +145,203 @@ void CAscApplicationManagerWrapper::StartSaveDialog(const std::wstring& sName, u
+@@ -183,6 +193,203 @@ void CAscApplicationManagerWrapper::StartSaveDialog(const std::wstring& sName, u
      OnEvent(event);
  }
  
@@ -247,7 +257,7 @@ index ae52d2cf9..f61c7d4a3 100644
  std::wstring CAscApplicationManagerWrapper::GetExternalSchemeName()
  {
      std::wstring scheme = CAscApplicationManager::GetExternalSchemeName();
-@@ -347,6 +554,16 @@ bool CAscApplicationManagerWrapper::processCommonEvent(NSEditorApi::CAscCefMenuE
+@@ -407,6 +614,16 @@ bool CAscApplicationManagerWrapper::processCommonEvent(NSEditorApi::CAscCefMenuE
  //            RELEASEINTERFACE(event);
              return true;
          } else
@@ -265,10 +275,10 @@ index ae52d2cf9..f61c7d4a3 100644
          if ( !(cmd.find(L"updates:action") == std::wstring::npos) ) {   // params: check, download, install, abort
              if (m_pUpdateManager) {
 diff --git a/win-linux/src/cascapplicationmanagerwrapper.h b/win-linux/src/cascapplicationmanagerwrapper.h
-index e32c8f310..69ecab8c3 100644
+index 93958d5e..ac090e8a 100644
 --- a/win-linux/src/cascapplicationmanagerwrapper.h
 +++ b/win-linux/src/cascapplicationmanagerwrapper.h
-@@ -32,6 +32,9 @@
+@@ -47,6 +47,9 @@
  #include <QDesktopServices>
  #include <vector>
  #include <memory>
@@ -278,7 +288,7 @@ index e32c8f310..69ecab8c3 100644
  #include "ccefeventstransformer.h"
  #include "ccefeventsgate.h"
  #include "windows/ceditorwindow.h"
-@@ -117,6 +120,11 @@ private:
+@@ -132,6 +135,11 @@ private:
  
      std::shared_ptr<CThemes> m_themes;
      static bool m_rtlEnabled;
@@ -290,7 +300,7 @@ index e32c8f310..69ecab8c3 100644
  
  public:
      CWindowsQueue<sWinTag>& closeQueue();
-@@ -138,6 +146,10 @@ private:
+@@ -153,6 +161,10 @@ private:
      void applyTheme(const std::wstring&, bool force = false);
      void handleDeeplinkActions(const std::vector<std::wstring>& actions);
      void setHasFrameFeature(CCefView*, const std::wstring&, int);

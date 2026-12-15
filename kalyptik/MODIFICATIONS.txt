@@ -1,0 +1,8 @@
+
+Modifications to Kalyptik Office
+Kalyptik Office is a modified version of Euro-Office DesktopEditors, distributed under the
+same licence (GNU AGPL v3). The Kalyptik modifications (name and icons, French translations
+and default settings, themes and ribbons, bundled fonts, the Examen 2027 module, chart
+features, update notice and Windows updater, build changes) are applied at build time from
+the kalyptik/ folder of the Kalyptik Office repository, and are listed with their dates in its
+git history: https://github.com/HadesSama63/kalyptik-office/commits

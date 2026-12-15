@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 env:
-  PRODUCT_VERSION: 9.3.5   # = VERSION.txt d'Euro-Office
+  PRODUCT_VERSION: 9.3.9   # = VERSION.txt d'Euro-Office
   BUILD_NUMBER: kalyptik.${{ github.run_number }}
   BUILD_ROOT: /package
   COMPANY_NAME: Kalyptik
@@ -97,6 +97,16 @@ jobs:
               "wasm-em-cache": { "target": "/em-cache", "id": "wasm-em-cache" }
             }
           skip-extraction: ${{ steps.wasm-cache.outputs.cache-hit }}
+
+      # Modules WebAssembly du cœur déjà compilés par Euro-Office (cœur non
+      # modifié) : la compilation des éditeurs web est bien plus rapide. Sans
+      # paquet disponible, ils sont compilés comme avant.
+      - name: Modules WebAssembly précompilés
+        run: |
+          ./build/fetch-core-wasm.sh || echo "paquet indisponible : compilation"
+          if [ -d build/core-wasm-package ]; then
+            echo "CORE_WASM_PACKAGE=./core-wasm-package" >> "$GITHUB_ENV"
+          fi
 
       - name: Compiler les éditeurs web
         uses: docker/bake-action@v5
@@ -189,6 +199,17 @@ jobs:
               "nuget-cache": { "target": "/nuget-cache", "id": "nuget-cache" }
             }
           skip-extraction: ${{ steps.desktop-cache.outputs.cache-hit }}
+
+      # Cœur (convertisseurs, moteur) déjà compilé par Euro-Office, s'il existe
+      # pour cette version du cœur ; sinon le dossier reste vide et le cœur est
+      # compilé pendant le build.
+      - name: Cœur précompilé
+        run: |
+          if ! ./build/linux/fetch-core.sh; then
+            echo "paquet indisponible : compilation du cœur"
+            rm -rf build/linux/core-package; mkdir -p build/linux/core-package
+          fi
+          ls build/linux/core-package | head
 
       - name: Compiler l'application et les paquets Linux
         uses: docker/bake-action@v5
@@ -291,34 +312,32 @@ jobs:
 
       - uses: lukka/run-vcpkg@v11
 
-      # Dépendances C++ compilées (V8, CEF, Qt, ICU, Boost, OpenSSL…) : plus
-      # d'une heure de compilation, gardée en cache. Seul install/ est gardé :
-      # chaque dépendance y dépose un marqueur « ok » et n'est plus recompilée.
-      # Le cache est invalidé si Euro-Office change ses scripts de dépendances.
+      # build.ps1 prend le cœur déjà compilé par Euro-Office quand il existe
+      # pour cette version ; sinon il compile le cœur et ses dépendances
+      # (V8, Qt, ICU…) dans .build\third_party, gardé en cache : une dépendance
+      # terminée (marqueur « ok ») n'est plus recompilée.
       - name: Restaurer les dépendances C++
         id: tp-cache
         uses: actions/cache/restore@v4
         with:
-          path: third_party/install
+          path: .build/third_party/install
           key: win-x64-3rdparty-${{ hashFiles('core/Common/3dParty/**/*.py', 'core/Common/3dParty/**/*.patch') }}-${{ github.run_id }}
           restore-keys: win-x64-3rdparty-${{ hashFiles('core/Common/3dParty/**/*.py', 'core/Common/3dParty/**/*.patch') }}-
 
-      # OpenSSL échoue quand il est compilé depuis build.ps1 (nmake : « don't
-      # know how to make apps\apps.c ») mais réussit dans un environnement
-      # MSVC simple : on le compile avant, build.ps1 le trouve déjà prêt.
-      # L'environnement MSVC est chargé dans cette seule étape : le garder
-      # pour build.ps1 (qui le charge aussi) rendrait le PATH trop long.
-      - name: Précompiler OpenSSL
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VSDIR=%%i
-          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          python core\Common\3dParty\build_3rdparty.py --only=openssl "%GITHUB_WORKSPACE%\third_party\work" "%GITHUB_WORKSPACE%\third_party\install" || exit /b 1
-          dir third_party\install\openssl
+      # Paquets vcpkg déjà compilés (boost, etc.), comme le build d'Euro-Office
+      - name: Restaurer le cache vcpkg
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.cache/vcpkg
+          key: vcpkg-windows-x64-${{ hashFiles('core/vcpkg.json', 'core/vcpkg-configuration.json') }}
+          restore-keys: vcpkg-windows-x64-
 
       - name: Compiler et créer l'installeur
         shell: pwsh
         run: |
+          $vcpkgCache = '${{ github.workspace }}/.cache/vcpkg'
+          New-Item -ItemType Directory -Force -Path $vcpkgCache | Out-Null
+          $env:VCPKG_BINARY_SOURCES = "clear;files,$vcpkgCache,readwrite"
           .\build\windows\build.ps1 `
             -CommonDir      "${{ github.workspace }}\common" `
             -ProductVersion "${{ env.PRODUCT_VERSION }}" `
@@ -334,7 +353,7 @@ jobs:
         if: always() && steps.tp-cache.outcome == 'success'
         uses: actions/cache/save@v4
         with:
-          path: third_party/install
+          path: .build/third_party/install
           key: ${{ steps.tp-cache.outputs.cache-primary-key }}
 
       - uses: actions/upload-artifact@v4
@@ -352,7 +371,7 @@ jobs:
   build-macos:
     if: inputs.macos
     needs: build-common
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 360
     env:
       EO_3RDPARTY: /Users/runner/eo-3rdparty
@@ -386,8 +405,12 @@ jobs:
           cp desktop-apps/win-linux/res/kalyptik-fonts/*.[ot]tf build/deploy/common/fonts/
           cp desktop-apps/win-linux/res/kalyptik-fonts/LICENCE-*.txt build/deploy/common/fonts/
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Outils de compilation (Homebrew)
-        run: brew install ninja autoconf automake libtool pkg-config ccache
+        run: brew install ninja autoconf automake libtool pkg-config ccache llvm lld
 
       - uses: lukka/run-vcpkg@v11
 
@@ -407,21 +430,16 @@ jobs:
           key: mac-arm64-ccache-${{ hashFiles('core/**/CMakeLists.txt', 'desktop-sdk/**/CMakeLists.txt') }}
           restore-keys: mac-arm64-ccache-
 
+      # Script d'Euro-Office : prend le cœur déjà compilé quand il existe pour
+      # cette version (sinon le compile), puis compile desktop-sdk.
       - name: Compiler le cœur (desktop-sdk)
         run: |
-          cmake -S "$GITHUB_WORKSPACE/desktop-sdk/ChromiumBasedEditors/lib" -B "$SDK_BUILD_DIR" \
-            -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_DESKTOP=1 \
-            -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-            -DVCPKG_TARGET_TRIPLET=arm64-osx \
-            -DVCPKG_MANIFEST_MODE=ON \
-            -DVCPKG_MANIFEST_DIR="$GITHUB_WORKSPACE/core" \
-            -DEO_CORE_3RD_PARTY_DIR="$EO_3RDPARTY" \
-            -DEO_CORE_OUTPUT_DIR="$STAGE/converter"
-          cmake --build "$SDK_BUILD_DIR"
+          ./desktop-apps/scripts/build.sh --build-dir "$SDK_BUILD_DIR" \
+            --third-party-dir "$EO_3RDPARTY" --ccache \
+            -- -DEO_CORE_OUTPUT_DIR="$STAGE/converter" -DEO_CORE_TOOLS_DIR="$STAGE/converter"
 
       - name: Assembler (éditeurs, polices, thèmes)
-        run: ./build/macos/stage.sh --stage-dir "$STAGE" --3rdparty-dir "$EO_3RDPARTY"
+        run: ./build/macos/stage.sh --stage-dir "$STAGE"
 
       - name: Icônes et nom Kalyptik Office
         run: |

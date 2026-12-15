@@ -48,7 +48,7 @@ RULES = [
     (DEFINES, '# define REG_UNINST_KEY "Euro-Office Desktop Editors"', f'# define REG_UNINST_KEY "{SUITE}"'),
     (DEFINES, '# define APP_MUTEX_NAME "EuroOffice-DesktopEditors"', '# define APP_MUTEX_NAME "KALYPTIK_OFFICE"'),
     (DEFINES, '#define WINDOW_NAME "Euro-Office"', f'#define WINDOW_NAME "{SUITE}"'),
-    (DEFINES, '#define APP_USER_MODEL_ID "ASC.Documents.5"', '#define APP_USER_MODEL_ID "Kalyptik.Office.1"'),
+    (DEFINES, '#define APP_USER_MODEL_ID "EuroOffice.Documents.5"', '#define APP_USER_MODEL_ID "Kalyptik.Office.1"'),
     (DEFINES, '#define APP_SIMPLE_WINDOW_TITLE "Euro-Office Editor"', f'#define APP_SIMPLE_WINDOW_TITLE "{SUITE}"'),
     (DEFINES, '#define FILE_PREFIX "eurooffice_"', '#define FILE_PREFIX "kalyptik_"'),
     (DEFINES, '#define URL_SITE                "https://github.com/Euro-Office"',
@@ -163,7 +163,12 @@ RULES = [
     (INNO, '#define sAppPublisherURL                "https://github.com/Euro-Office/DesktopEditors"', f'#define sAppPublisherURL                "{SITE}"'),
     (INNO, '#define sAppSupportURL                  "https://github.com/Euro-Office/DesktopEditors/issues"', f'#define sAppSupportURL                  "{SITE}"'),
     (INNO, '#define sAppIconName                    "Euro-Office"', f'#define sAppIconName                    "{SUITE}"'),
-    (INNO, '#define APP_USER_MODEL_ID               "ASC.Documents.5"', '#define APP_USER_MODEL_ID               "Kalyptik.Office.1"'),
+    (INNO, '#define APP_USER_MODEL_ID               "EuroOffice.Documents.5"', '#define APP_USER_MODEL_ID               "Kalyptik.Office.1"'),
+    # Types de fichiers Windows (ProgID) propres à Kalyptik : pas de conflit avec Euro-Office installé à côté
+    (INNO, '#define ASCC_REG_PREFIX                 "EuroOffice"', '#define ASCC_REG_PREFIX                 "Kalyptik"'),
+    (INNO, '#define ASSOC_PROG_ID                   "EuroOffice.Editors"', '#define ASSOC_PROG_ID                   "Kalyptik.Editors"'),
+    # Lanceur DesktopEditors.exe (listes de raccourcis) : même identifiant que l'application
+    ("desktop-apps/win-linux/CMakeLists.txt", '        APP_USER_MODEL_ID="EuroOffice.Documents.5"', '        APP_USER_MODEL_ID="Kalyptik.Office.1"'),
     (INNO, '#define APP_MUTEX_NAME                  "EuroOffice-DesktopEditors"', '#define APP_MUTEX_NAME                  "KALYPTIK_OFFICE"'),
     (INNO, '#define ASSC_APP_NAME                   "Euro-Office"', f'#define ASSC_APP_NAME                   "{SUITE}"'),
     (INNO, '#define ASCC_REG_REGISTERED_APP_NAME    "Euro-Office Editors"', f'#define ASCC_REG_REGISTERED_APP_NAME    "{SUITE}"'),

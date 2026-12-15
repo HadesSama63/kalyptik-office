@@ -1,5 +1,475 @@
 # Changelog
 
+## v9.3.9-rc.1
+
+### Features
+
+* DesktopEditors: in-app updates on Windows and macOS by rikled in [DesktopEditors#432](https://github.com/Euro-Office/DesktopEditors/pull/432)
+* desktop-apps: in-app updates with Sparkle (macOS) and WinSparkle (Windows) by rikled in [desktop-apps#157](https://github.com/Euro-Office/desktop-apps/pull/157)
+* core: 3rdparty: fetch Sparkle and WinSparkle for the desktop updater by backportbot[bot] in [core#522](https://github.com/Euro-Office/core/pull/522)
+
+### Bug fixes
+
+* desktop-apps: startpage: show the "+" next to Clouds at fractional scaling by backportbot[bot] in [desktop-apps#151](https://github.com/Euro-Office/desktop-apps/pull/151)
+* desktop-apps: startpage: scroll the About text inside the dialog by backportbot[bot] in [desktop-apps#152](https://github.com/Euro-Office/desktop-apps/pull/152)
+* desktop-apps: licence metadata in Linux packages and Windows copyright strings by backportbot[bot] in [desktop-apps#148](https://github.com/Euro-Office/desktop-apps/pull/148)
+* desktop-apps: linux: declare missing package dependencies by backportbot[bot] in [desktop-apps#150](https://github.com/Euro-Office/desktop-apps/pull/150)
+* desktop-apps: l10n: plain Danish in the connect dialog by backportbot[bot] in [desktop-apps#153](https://github.com/Euro-Office/desktop-apps/pull/153)
+* desktop-apps: linux: stop Euro-Office handing launches to a running ONLYOFFICE by backportbot[bot] in [desktop-apps#147](https://github.com/Euro-Office/desktop-apps/pull/147)
+* desktop-apps: macos: ask about unsaved changes on File > Close by backportbot[bot] in [desktop-apps#149](https://github.com/Euro-Office/desktop-apps/pull/149)
+* desktop-sdk: stop Chromium downloading spellcheck dictionaries from Google by backportbot[bot] in [desktop-sdk#64](https://github.com/Euro-Office/desktop-sdk/pull/64)
+* desktop-sdk: videoplayer: register the icon resource of the static library (#51) by backportbot[bot] in [desktop-sdk#66](https://github.com/Euro-Office/desktop-sdk/pull/66)
+* desktop-sdk: cef: pass full paths of dragged files to the editor (#46) by backportbot[bot] in [desktop-sdk#65](https://github.com/Euro-Office/desktop-sdk/pull/65)
+* desktop-sdk: wayland: stop the login page paste from crashing on CEF 109 by rikled in [desktop-sdk#50](https://github.com/Euro-Office/desktop-sdk/pull/50)
+* core: RtfFile: free the OLE buffer when objdata is empty by juliusknorr in [core#497](https://github.com/Euro-Office/core/pull/497)
+* core: rtf: reserve room for the terminator in the lexer read buffer by backportbot[bot] in [core#490](https://github.com/Euro-Office/core/pull/490)
+* core: rtf: Fix token parsing EOF and getc ungetc after EOF by backportbot[bot] in [core#491](https://github.com/Euro-Office/core/pull/491)
+* core: docx-renderer: repeat odd-length dash arrays instead of reading past the end by backportbot[bot] in [core#492](https://github.com/Euro-Office/core/pull/492)
+* core: PdfFile: free pCodes on DrawText early returns by backportbot[bot] in [core#493](https://github.com/Euro-Office/core/pull/493)
+* core: odf: give columns without a style the default width in the xlsx import by backportbot[bot] in [core#494](https://github.com/Euro-Office/core/pull/494)
+* core: scientific format matching and add regression tests by backportbot[bot] in [core#495](https://github.com/Euro-Office/core/pull/495)
+* core: rtf: RTF shape border color mapping (#83) by backportbot[bot] in [core#498](https://github.com/Euro-Office/core/pull/498)
+* core: docfile: bound FKP reads in the DOC binary parser by backportbot[bot] in [core#488](https://github.com/Euro-Office/core/pull/488)
+* core: fontengine: don't read past the font thumbnail buffer by juliusknorr in [core#538](https://github.com/Euro-Office/core/pull/538)
+* core: RtfFile: stop RTF form fields from aborting the import by juliusknorr in [core#540](https://github.com/Euro-Office/core/pull/540)
+* core: PdfFile: keep glyph ids outside the font out of the subset by backportbot[bot] in [core#489](https://github.com/Euro-Office/core/pull/489)
+* core: OOXML/Binary: validate the CSV import code page by juliusknorr in [core#541](https://github.com/Euro-Office/core/pull/541)
+* core: OdfFile: keep empty styled cells and rows, and the cells next to merged ranges, in XLSX -> ODS by backportbot[bot] in [core#543](https://github.com/Euro-Office/core/pull/543)
+* core: xmlsec: check PKCS#7 signatures against the signed data by backportbot[bot] in [core#566](https://github.com/Euro-Office/core/pull/566)
+* core: x2t: stop XLSX -> XLS crashes on unresolved drawings and charts by juliusknorr in [core#539](https://github.com/Euro-Office/core/pull/539)
+* core: TxtFile: clang-tidy cleanup and read-buffer leak fix by juliusknorr in [core#537](https://github.com/Euro-Office/core/pull/537)
+* sdkjs: cell: keep the sheet header and footer when printing with json params by backportbot[bot] in [sdkjs#287](https://github.com/Euro-Office/sdkjs/pull/287)
+* sdkjs: cell: keep each sheet's fit to page when printing with json params by backportbot[bot] in [sdkjs#292](https://github.com/Euro-Office/sdkjs/pull/292)
+* sdkjs: cell: 🐛 make pasting a tall vertical merge linear in its height by backportbot[bot] in [sdkjs#293](https://github.com/Euro-Office/sdkjs/pull/293)
+* sdkjs: pdf: image stamps no longer crash when they are added (#216) by backportbot[bot] in [sdkjs#295](https://github.com/Euro-Office/sdkjs/pull/295)
+* sdkjs: pdf: name the trigger types the builder API's field actions use by backportbot[bot] in [sdkjs#296](https://github.com/Euro-Office/sdkjs/pull/296)
+* sdkjs: cell: stop CELL("protect") from compiling the cell style (#189) by backportbot[bot] in [sdkjs#305](https://github.com/Euro-Office/sdkjs/pull/305)
+* sdkjs: word: a paragraph border no longer spreads to the empty lines around it (#217) by backportbot[bot] in [sdkjs#299](https://github.com/Euro-Office/sdkjs/pull/299)
+* sdkjs: word: start a table on a new page when its first cell breaks before (#283) by backportbot[bot] in [sdkjs#298](https://github.com/Euro-Office/sdkjs/pull/298)
+* sdkjs: word: do not count list bullets as words (#212) by backportbot[bot] in [sdkjs#300](https://github.com/Euro-Office/sdkjs/pull/300)
+* sdkjs: cell: autofit all selected rows (#214) by backportbot[bot] in [sdkjs#301](https://github.com/Euro-Office/sdkjs/pull/301)
+* sdkjs: word: add up paragraph spacing under doNotUseHTMLParagraphAutoSpacing (#191) by backportbot[bot] in [sdkjs#303](https://github.com/Euro-Office/sdkjs/pull/303)
+* sdkjs: common: metric twins for Times, Courier and their aliases (#186) by backportbot[bot] in [sdkjs#304](https://github.com/Euro-Office/sdkjs/pull/304)
+* sdkjs: word: no second page break after a section moved by footnotes (#251) by backportbot[bot] in [sdkjs#297](https://github.com/Euro-Office/sdkjs/pull/297)
+* sdkjs: cell: stop CELL("prefix") from compiling the cell style (#249) by backportbot[bot] in [sdkjs#302](https://github.com/Euro-Office/sdkjs/pull/302)
+* sdkjs: cell: open workbooks with rich value fallbacks, no TypeErrors on bad formula flags by backportbot[bot] in [sdkjs#294](https://github.com/Euro-Office/sdkjs/pull/294)
+* sdkjs: pdf: run custom form scripts in an isolated worker by backportbot[bot] in [sdkjs#336](https://github.com/Euro-Office/sdkjs/pull/336)
+* web-apps: mobile: don't add the safe area below the toolbar when embedding (sse, pe, ve) (#339) by backportbot[bot] in [web-apps#497](https://github.com/Euro-Office/web-apps/pull/497)
+* web-apps: build: keep same-named sources in the embed bundles by backportbot[bot] in [web-apps#498](https://github.com/Euro-Office/web-apps/pull/498)
+* web-apps: build: generate sprites before deploy-common copies them by backportbot[bot] in [web-apps#495](https://github.com/Euro-Office/web-apps/pull/495)
+* web-apps: background-only-plugins: create missing toolbar button by backportbot[bot] in [web-apps#496](https://github.com/Euro-Office/web-apps/pull/496)
+* web-apps: l10n: same German word for ignoring a spelling (#412) by backportbot[bot] in [web-apps#499](https://github.com/Euro-Office/web-apps/pull/499)
+* web-apps: l10n: add Danish watermark texts (#400) by backportbot[bot] in [web-apps#500](https://github.com/Euro-Office/web-apps/pull/500)
+* web-apps: show document strings as text in dialogs and link warnings by chrip in [web-apps#542](https://github.com/Euro-Office/web-apps/pull/542)
+
+### Performance
+
+* core: doctrenderer: convert texture metafiles once by backportbot[bot] in [core#496](https://github.com/Euro-Office/core/pull/496)
+
+### Other changes
+
+* DesktopEditors: ci: add the ci-result check to stable-9.3 by juliusknorr in [DesktopEditors#438](https://github.com/Euro-Office/DesktopEditors/pull/438)
+* desktop-apps: ci: sync conventional-commits workflow from organization template by backportbot[bot] in [desktop-apps#154](https://github.com/Euro-Office/desktop-apps/pull/154)
+* desktop-sdk: ci: sync conventional-commits workflow from organization template by backportbot[bot] in [desktop-sdk#67](https://github.com/Euro-Office/desktop-sdk/pull/67)
+* desktop-sdk: revert: fix(cef): pass full paths of dragged files to the editor by DmySyz in [desktop-sdk#83](https://github.com/Euro-Office/desktop-sdk/pull/83)
+* core: ci: sync conventional-commits workflow from organization template by backportbot[bot] in [core#499](https://github.com/Euro-Office/core/pull/499)
+* sdkjs: ci: run checks on PRs to stable-* branches (backport of #117) by juliusknorr in [sdkjs#306](https://github.com/Euro-Office/sdkjs/pull/306)
+* web-apps: ci: sync conventional-commits workflow from organization template by backportbot[bot] in [web-apps#501](https://github.com/Euro-Office/web-apps/pull/501)
+
+### Compare to v9.3.8
+
+* DesktopEditors: <https://github.com/Euro-Office/DesktopEditors/compare/28c70112b62d...3c37e7912465>
+* desktop-apps: <https://github.com/Euro-Office/desktop-apps/compare/c05c2d128d47...bc35f0a5aa40>
+* desktop-sdk: <https://github.com/Euro-Office/desktop-sdk/compare/9827bd5fc6d9...d11a507b9c56>
+* core: <https://github.com/Euro-Office/core/compare/0c489c97a84c...71e97af29efe>
+* sdkjs: <https://github.com/Euro-Office/sdkjs/compare/a1b8cac5d1bc...167ae72242ee>
+* web-apps: <https://github.com/Euro-Office/web-apps/compare/f8d4506c130d...322de7741310>
+
+## v9.3.8
+
+### Features
+
+* desktop-apps: add OpenCloud connection provider by palchrb in [desktop-apps#42](https://github.com/Euro-Office/desktop-apps/pull/42)
+* core: Android build by rikled in [core#182](https://github.com/Euro-Office/core/pull/182)
+* core: Move the third-party remote cache to S3 (eo-build-assets) by rikled in [core#178](https://github.com/Euro-Office/core/pull/178)
+* sdkjs: word: add selection statistics API by martivilella in [sdkjs#98](https://github.com/Euro-Office/sdkjs/pull/98)
+* web-apps: documenteditor: show selection counts in the word count popup by martivilella in [web-apps#289](https://github.com/Euro-Office/web-apps/pull/289)
+
+### Bug fixes
+
+* DesktopEditors: ci: authenticate Inno language listing on Windows by juliusknorr in [DesktopEditors#187](https://github.com/Euro-Office/DesktopEditors/pull/187)
+* desktop-apps: Build amd64 desktop on Rocky Linux 9 (fixes Euro-Office/DesktopEditors#122) by rikled in [desktop-apps#72](https://github.com/Euro-Office/desktop-apps/pull/72)
+* desktop-apps: debian: add missing dependancies by ohvinx in [desktop-apps#86](https://github.com/Euro-Office/desktop-apps/pull/86)
+* desktop-apps: follow the system display language when no language is set by bargib in [desktop-apps#83](https://github.com/Euro-Office/desktop-apps/pull/83)
+* desktop-apps: linux: missing icons at recent files feature of startpage by alexanderwwagner in [desktop-apps#85](https://github.com/Euro-Office/desktop-apps/pull/85)
+* desktop-apps: Show Catalan in its native name in the language list by atmarc in [desktop-apps#81](https://github.com/Euro-Office/desktop-apps/pull/81)
+* desktop-apps: settings: stop showing the NEW badge on the AI setting by bargib in [desktop-apps#54](https://github.com/Euro-Office/desktop-apps/pull/54)
+* desktop-apps: win: use own ProgIDs so ONLYOFFICE stays in "Open with" by rikled in [desktop-apps#100](https://github.com/Euro-Office/desktop-apps/pull/100)
+* desktop-apps: linux: stop packaging offline help by default by rikled in [desktop-apps#99](https://github.com/Euro-Office/desktop-apps/pull/99)
+* desktop-apps: inno: associate template file types by rikled in [desktop-apps#98](https://github.com/Euro-Office/desktop-apps/pull/98)
+* desktop-apps: inno: don't abort setup on stale Windows Installer data by rikled in [desktop-apps#97](https://github.com/Euro-Office/desktop-apps/pull/97)
+* desktop-apps: win: ship Qt's FFmpeg DLLs so media playback works (stable-9.3.8) by rikled in [desktop-apps#114](https://github.com/Euro-Office/desktop-apps/pull/114)
+* desktop-sdk: crash when playing embedded videos (Qt6) by rikled in [desktop-sdk#21](https://github.com/Euro-Office/desktop-sdk/pull/21)
+* desktop-sdk: wayland: blank presentation tab after leaving slideshow by rikled in [desktop-sdk#22](https://github.com/Euro-Office/desktop-sdk/pull/22)
+* desktop-sdk: drop zlib addon flag removed from core by rikled in [desktop-sdk#25](https://github.com/Euro-Office/desktop-sdk/pull/25)
+* desktop-sdk: wayland: paste from system clipboard in login windows by rikled in [desktop-sdk#23](https://github.com/Euro-Office/desktop-sdk/pull/23)
+* desktop-sdk: win: show Qt media player above the CEF browser window (stable-9.3.8) by rikled in [desktop-sdk#37](https://github.com/Euro-Office/desktop-sdk/pull/37)
+* desktop-sdk: wayland: type the character the keyboard layout produces (stable-9.3.8) by rikled in [desktop-sdk#41](https://github.com/Euro-Office/desktop-sdk/pull/41)
+* desktop-sdk: wayland: media player drawn offset and scaled twice (stable-9.3.8) by rikled in [desktop-sdk#47](https://github.com/Euro-Office/desktop-sdk/pull/47)
+* desktop-sdk: linux: hide media player when its tab is hidden (stable-9.3.8) by rikled in [desktop-sdk#48](https://github.com/Euro-Office/desktop-sdk/pull/48)
+* core: Build amd64 desktop on Rocky Linux 9 (fixes Euro-Office/DesktopEditors#122) by rikled in [core#165](https://github.com/Euro-Office/core/pull/165)
+* core: make zlib a 3rdparty dep by Aiiaiiio in [core#183](https://github.com/Euro-Office/core/pull/183)
+* core: boost: name the MSVC toolset for bootstrap on Visual Studio 2026 by rikled in [core#185](https://github.com/Euro-Office/core/pull/185)
+* core: minizip: disable libbsd for the WASM build by rikled in [core#188](https://github.com/Euro-Office/core/pull/188)
+* core: Fixing minizip-ng build for macOS by Aiiaiiio in [core#192](https://github.com/Euro-Office/core/pull/192)
+* core: libxml2 update by Aiiaiiio in [core#193](https://github.com/Euro-Office/core/pull/193)
+* core: test: pass narrow UTF-8 paths to X2T_Convert in OOXML/test by robintel in [core#166](https://github.com/Euro-Office/core/pull/166)
+* core: csv: drop empty row added for UTF-8 files ending with a line break by robintel in [core#170](https://github.com/Euro-Office/core/pull/170)
+* core: xlsx: preserve pivot cache records on XLSB to XLSX conversion by robintel in [core#169](https://github.com/Euro-Office/core/pull/169)
+* core: vsdx: Fix detection extension for empty vsdx by coffeemakr in [core#197](https://github.com/Euro-Office/core/pull/197)
+* core: officeutils: restore compatible ZIP headers for saved documents by rikled in [core#289](https://github.com/Euro-Office/core/pull/289)
+* core: zlib-ng-wasm: build minizip-ng with deflate support by rikled in [core#322](https://github.com/Euro-Office/core/pull/322)
+* sdkjs: use the standard wheel event in all editors (restores PDF scrolling in Chromium) by chrip in [sdkjs#110](https://github.com/Euro-Office/sdkjs/pull/110)
+* sdkjs: word: skip unused built-in table styles equal to the defaults on save by delmarguillen in [sdkjs#112](https://github.com/Euro-Office/sdkjs/pull/112)
+* web-apps: l10n: a quality review of the Danish translation across all editors by bargib in [web-apps#329](https://github.com/Euro-Office/web-apps/pull/329)
+* web-apps: mobile: don't crash in uk/pl locales due to undefined license warning translation by nykula in [web-apps#185](https://github.com/Euro-Office/web-apps/pull/185)
+* web-apps: de: show the icons in the wrapping style and page number pickers by bargib in [web-apps#320](https://github.com/Euro-Office/web-apps/pull/320)
+* web-apps: tips: drop the "Learn more" links to the ONLYOFFICE blog by bargib in [web-apps#354](https://github.com/Euro-Office/web-apps/pull/354)
+* web-apps: l10n: fix typo in Danish track changes menu by bargib in [web-apps#361](https://github.com/Euro-Office/web-apps/pull/361)
+* web-apps: Adding missing suggest_url to config.json by Aiiaiiio in [web-apps#365](https://github.com/Euro-Office/web-apps/pull/365)
+* web-apps: header: use header icon colour for symbols on light themes by rikled in [web-apps#366](https://github.com/Euro-Office/web-apps/pull/366)
+
+### Performance
+
+* sdkjs: word: ⚡ check for table cell content before IsUseInDocument in section updates by moodyjmz in [sdkjs#123](https://github.com/Euro-Office/sdkjs/pull/123)
+* sdkjs: cell: index area listeners to speed up the circular-reference check by MonaAghili in [sdkjs#119](https://github.com/Euro-Office/sdkjs/pull/119)
+* web-apps: help: replace GIFs with WebM/MP4 and recompress PNGs by juliusknorr in [web-apps#352](https://github.com/Euro-Office/web-apps/pull/352)
+
+### Other changes
+
+* DesktopEditors: ci: give matrix build jobs static names by juliusknorr in [DesktopEditors#184](https://github.com/Euro-Office/DesktopEditors/pull/184)
+* DesktopEditors: ci: name releases and use the changelog as release notes by juliusknorr in [DesktopEditors#169](https://github.com/Euro-Office/DesktopEditors/pull/169)
+* DesktopEditors: chore(build): drop mobile web-apps from desktop payload by juliusknorr in [DesktopEditors#203](https://github.com/Euro-Office/DesktopEditors/pull/203)
+* DesktopEditors: build(linux): add --no-package option to build.sh by juliusknorr in [DesktopEditors#171](https://github.com/Euro-Office/DesktopEditors/pull/171)
+* DesktopEditors: ci: build vX.Y.Z-N tags as stable patch builds by juliusknorr in [DesktopEditors#228](https://github.com/Euro-Office/DesktopEditors/pull/228)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#189](https://github.com/Euro-Office/DesktopEditors/pull/189)
+* DesktopEditors: ci: run macOS build on macos-15 by juliusknorr in [DesktopEditors#245](https://github.com/Euro-Office/DesktopEditors/pull/245)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#246](https://github.com/Euro-Office/DesktopEditors/pull/246)
+* DesktopEditors: chore(release): v9.3.8-rc.1 by eo-robot in [DesktopEditors#265](https://github.com/Euro-Office/DesktopEditors/pull/265)
+* desktop-apps: docs: translate Russian comments to English by jvitkauskas in [desktop-apps#21](https://github.com/Euro-Office/desktop-apps/pull/21)
+* desktop-apps: ci: sync workflows from organization templates by eo-robot in [desktop-apps#102](https://github.com/Euro-Office/desktop-apps/pull/102)
+* desktop-sdk: ci: sync workflows from organization templates by eo-robot in [desktop-sdk#33](https://github.com/Euro-Office/desktop-sdk/pull/33)
+* core: ci: mount third-party cache credentials in the core stage by juliusknorr in [core#177](https://github.com/Euro-Office/core/pull/177)
+* core: fix(deps): bump brotli to v1.2.1 by juliusknorr in [core#184](https://github.com/Euro-Office/core/pull/184)
+* core: test(odf): verify the TestEnv conversion produces a valid package by robintel in [core#167](https://github.com/Euro-Office/core/pull/167)
+* core: test(rtf): add unit suite for the RTF lexer by robintel in [core#174](https://github.com/Euro-Office/core/pull/174)
+* core: ci: cancel superseded pull request builds by juliusknorr in [core#195](https://github.com/Euro-Office/core/pull/195)
+* core: ci: pull core-base from docker-ci, build it only when missing by juliusknorr in [core#201](https://github.com/Euro-Office/core/pull/201)
+* core: ci: run macOS jobs on macos-15 by juliusknorr in [core#200](https://github.com/Euro-Office/core/pull/200)
+* sdkjs: build: sdkjs for the mobile editors' engine by rikled in [sdkjs#121](https://github.com/Euro-Office/sdkjs/pull/121)
+* sdkjs: ci: auto-approve and auto-merge non-major renovate updates by juliusknorr in [sdkjs#118](https://github.com/Euro-Office/sdkjs/pull/118)
+* sdkjs: chore(deps): pin dependencies by renovate[bot] in [sdkjs#129](https://github.com/Euro-Office/sdkjs/pull/129)
+* sdkjs: chore(deps): update actions/upload-artifact action to v7 by renovate[bot] in [sdkjs#102](https://github.com/Euro-Office/sdkjs/pull/102)
+* web-apps: i18n(fr): add the 40 missing French strings across all editors by SamsGuamejy in [web-apps#334](https://github.com/Euro-Office/web-apps/pull/334)
+* web-apps: chore(deps): update github/codeql-action action to v4.39.1 by renovate[bot] in [web-apps#355](https://github.com/Euro-Office/web-apps/pull/355)
+* web-apps: chore(deps): update actions/setup-python action to v7.1.0 by renovate[bot] in [web-apps#356](https://github.com/Euro-Office/web-apps/pull/356)
+* web-apps: chore(deps): update dependency webpack to v5.112.1 by renovate[bot] in [web-apps#358](https://github.com/Euro-Office/web-apps/pull/358)
+* web-apps: chore(deps): update dependency webpack to v5.112.2 by renovate[bot] in [web-apps#359](https://github.com/Euro-Office/web-apps/pull/359)
+* web-apps: refactor(common): remove unused Switcher.setThumbPosition by juliusknorr in [web-apps#349](https://github.com/Euro-Office/web-apps/pull/349)
+* web-apps: chore(deps): update dependency webpack-cli to v7.3.0 by renovate[bot] in [web-apps#373](https://github.com/Euro-Office/web-apps/pull/373)
+* web-apps: chore(deps): update dependency webpack-cli to v7.3.1 by renovate[bot] in [web-apps#374](https://github.com/Euro-Office/web-apps/pull/374)
+
+### Compare to v9.3.6
+
+* DesktopEditors: <https://github.com/Euro-Office/DesktopEditors/compare/8b25e8ace5e0...e681296d8173>
+* desktop-apps: <https://github.com/Euro-Office/desktop-apps/compare/7a1297b3172a...c05c2d128d47>
+* desktop-sdk: <https://github.com/Euro-Office/desktop-sdk/compare/8cc8d747cb48...9827bd5fc6d9>
+* core: <https://github.com/Euro-Office/core/compare/a4a1ba1e9c8e...0c489c97a84c>
+* sdkjs: <https://github.com/Euro-Office/sdkjs/compare/40d9b7780f11...a1b8cac5d1bc>
+* web-apps: <https://github.com/Euro-Office/web-apps/compare/ce0ba4954581...f8d4506c130d>
+
+## v9.3.8-rc.1
+
+### Features
+
+* desktop-apps: add OpenCloud connection provider by palchrb in [desktop-apps#42](https://github.com/Euro-Office/desktop-apps/pull/42)
+* core: Android build by rikled in [core#182](https://github.com/Euro-Office/core/pull/182)
+* core: Move the third-party remote cache to S3 (eo-build-assets) by rikled in [core#178](https://github.com/Euro-Office/core/pull/178)
+* sdkjs: word: add selection statistics API by martivilella in [sdkjs#98](https://github.com/Euro-Office/sdkjs/pull/98)
+* web-apps: documenteditor: show selection counts in the word count popup by martivilella in [web-apps#289](https://github.com/Euro-Office/web-apps/pull/289)
+
+### Bug fixes
+
+* DesktopEditors: ci: authenticate Inno language listing on Windows by juliusknorr in [DesktopEditors#187](https://github.com/Euro-Office/DesktopEditors/pull/187)
+* desktop-apps: Build amd64 desktop on Rocky Linux 9 (fixes Euro-Office/DesktopEditors#122) by rikled in [desktop-apps#72](https://github.com/Euro-Office/desktop-apps/pull/72)
+* desktop-apps: debian: add missing dependancies by ohvinx in [desktop-apps#86](https://github.com/Euro-Office/desktop-apps/pull/86)
+* desktop-apps: follow the system display language when no language is set by bargib in [desktop-apps#83](https://github.com/Euro-Office/desktop-apps/pull/83)
+* desktop-apps: linux: missing icons at recent files feature of startpage by alexanderwwagner in [desktop-apps#85](https://github.com/Euro-Office/desktop-apps/pull/85)
+* desktop-apps: Show Catalan in its native name in the language list by atmarc in [desktop-apps#81](https://github.com/Euro-Office/desktop-apps/pull/81)
+* desktop-apps: settings: stop showing the NEW badge on the AI setting by bargib in [desktop-apps#54](https://github.com/Euro-Office/desktop-apps/pull/54)
+* desktop-apps: win: use own ProgIDs so ONLYOFFICE stays in "Open with" by rikled in [desktop-apps#100](https://github.com/Euro-Office/desktop-apps/pull/100)
+* desktop-apps: linux: stop packaging offline help by default by rikled in [desktop-apps#99](https://github.com/Euro-Office/desktop-apps/pull/99)
+* desktop-apps: inno: associate template file types by rikled in [desktop-apps#98](https://github.com/Euro-Office/desktop-apps/pull/98)
+* desktop-apps: inno: don't abort setup on stale Windows Installer data by rikled in [desktop-apps#97](https://github.com/Euro-Office/desktop-apps/pull/97)
+* desktop-sdk: crash when playing embedded videos (Qt6) by rikled in [desktop-sdk#21](https://github.com/Euro-Office/desktop-sdk/pull/21)
+* desktop-sdk: wayland: blank presentation tab after leaving slideshow by rikled in [desktop-sdk#22](https://github.com/Euro-Office/desktop-sdk/pull/22)
+* desktop-sdk: drop zlib addon flag removed from core by rikled in [desktop-sdk#25](https://github.com/Euro-Office/desktop-sdk/pull/25)
+* desktop-sdk: wayland: paste from system clipboard in login windows by rikled in [desktop-sdk#23](https://github.com/Euro-Office/desktop-sdk/pull/23)
+* core: Build amd64 desktop on Rocky Linux 9 (fixes Euro-Office/DesktopEditors#122) by rikled in [core#165](https://github.com/Euro-Office/core/pull/165)
+* core: make zlib a 3rdparty dep by Aiiaiiio in [core#183](https://github.com/Euro-Office/core/pull/183)
+* core: boost: name the MSVC toolset for bootstrap on Visual Studio 2026 by rikled in [core#185](https://github.com/Euro-Office/core/pull/185)
+* core: minizip: disable libbsd for the WASM build by rikled in [core#188](https://github.com/Euro-Office/core/pull/188)
+* core: Fixing minizip-ng build for macOS by Aiiaiiio in [core#192](https://github.com/Euro-Office/core/pull/192)
+* core: libxml2 update by Aiiaiiio in [core#193](https://github.com/Euro-Office/core/pull/193)
+* core: test: pass narrow UTF-8 paths to X2T_Convert in OOXML/test by robintel in [core#166](https://github.com/Euro-Office/core/pull/166)
+* core: csv: drop empty row added for UTF-8 files ending with a line break by robintel in [core#170](https://github.com/Euro-Office/core/pull/170)
+* core: xlsx: preserve pivot cache records on XLSB to XLSX conversion by robintel in [core#169](https://github.com/Euro-Office/core/pull/169)
+* core: vsdx: Fix detection extension for empty vsdx by coffeemakr in [core#197](https://github.com/Euro-Office/core/pull/197)
+* sdkjs: use the standard wheel event in all editors (restores PDF scrolling in Chromium) by chrip in [sdkjs#110](https://github.com/Euro-Office/sdkjs/pull/110)
+* sdkjs: word: skip unused built-in table styles equal to the defaults on save by delmarguillen in [sdkjs#112](https://github.com/Euro-Office/sdkjs/pull/112)
+* web-apps: l10n: a quality review of the Danish translation across all editors by bargib in [web-apps#329](https://github.com/Euro-Office/web-apps/pull/329)
+* web-apps: mobile: don't crash in uk/pl locales due to undefined license warning translation by nykula in [web-apps#185](https://github.com/Euro-Office/web-apps/pull/185)
+* web-apps: de: show the icons in the wrapping style and page number pickers by bargib in [web-apps#320](https://github.com/Euro-Office/web-apps/pull/320)
+* web-apps: tips: drop the "Learn more" links to the ONLYOFFICE blog by bargib in [web-apps#354](https://github.com/Euro-Office/web-apps/pull/354)
+* web-apps: l10n: fix typo in Danish track changes menu by bargib in [web-apps#361](https://github.com/Euro-Office/web-apps/pull/361)
+* web-apps: Adding missing suggest_url to config.json by Aiiaiiio in [web-apps#365](https://github.com/Euro-Office/web-apps/pull/365)
+* web-apps: header: use header icon colour for symbols on light themes by rikled in [web-apps#366](https://github.com/Euro-Office/web-apps/pull/366)
+
+### Performance
+
+* sdkjs: word: ⚡ check for table cell content before IsUseInDocument in section updates by moodyjmz in [sdkjs#123](https://github.com/Euro-Office/sdkjs/pull/123)
+* sdkjs: cell: index area listeners to speed up the circular-reference check by MonaAghili in [sdkjs#119](https://github.com/Euro-Office/sdkjs/pull/119)
+* web-apps: help: replace GIFs with WebM/MP4 and recompress PNGs by juliusknorr in [web-apps#352](https://github.com/Euro-Office/web-apps/pull/352)
+
+### Other changes
+
+* DesktopEditors: ci: give matrix build jobs static names by juliusknorr in [DesktopEditors#184](https://github.com/Euro-Office/DesktopEditors/pull/184)
+* DesktopEditors: ci: name releases and use the changelog as release notes by juliusknorr in [DesktopEditors#169](https://github.com/Euro-Office/DesktopEditors/pull/169)
+* DesktopEditors: chore(build): drop mobile web-apps from desktop payload by juliusknorr in [DesktopEditors#203](https://github.com/Euro-Office/DesktopEditors/pull/203)
+* DesktopEditors: build(linux): add --no-package option to build.sh by juliusknorr in [DesktopEditors#171](https://github.com/Euro-Office/DesktopEditors/pull/171)
+* DesktopEditors: ci: build vX.Y.Z-N tags as stable patch builds by juliusknorr in [DesktopEditors#228](https://github.com/Euro-Office/DesktopEditors/pull/228)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#189](https://github.com/Euro-Office/DesktopEditors/pull/189)
+* DesktopEditors: ci: run macOS build on macos-15 by juliusknorr in [DesktopEditors#245](https://github.com/Euro-Office/DesktopEditors/pull/245)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#246](https://github.com/Euro-Office/DesktopEditors/pull/246)
+* desktop-apps: docs: translate Russian comments to English by jvitkauskas in [desktop-apps#21](https://github.com/Euro-Office/desktop-apps/pull/21)
+* desktop-apps: ci: sync workflows from organization templates by eo-robot in [desktop-apps#102](https://github.com/Euro-Office/desktop-apps/pull/102)
+* desktop-sdk: ci: sync workflows from organization templates by eo-robot in [desktop-sdk#33](https://github.com/Euro-Office/desktop-sdk/pull/33)
+* core: ci: mount third-party cache credentials in the core stage by juliusknorr in [core#177](https://github.com/Euro-Office/core/pull/177)
+* core: fix(deps): bump brotli to v1.2.1 by juliusknorr in [core#184](https://github.com/Euro-Office/core/pull/184)
+* core: test(odf): verify the TestEnv conversion produces a valid package by robintel in [core#167](https://github.com/Euro-Office/core/pull/167)
+* core: test(rtf): add unit suite for the RTF lexer by robintel in [core#174](https://github.com/Euro-Office/core/pull/174)
+* core: ci: cancel superseded pull request builds by juliusknorr in [core#195](https://github.com/Euro-Office/core/pull/195)
+* core: ci: pull core-base from docker-ci, build it only when missing by juliusknorr in [core#201](https://github.com/Euro-Office/core/pull/201)
+* core: ci: run macOS jobs on macos-15 by juliusknorr in [core#200](https://github.com/Euro-Office/core/pull/200)
+* sdkjs: build: sdkjs for the mobile editors' engine by rikled in [sdkjs#121](https://github.com/Euro-Office/sdkjs/pull/121)
+* sdkjs: ci: auto-approve and auto-merge non-major renovate updates by juliusknorr in [sdkjs#118](https://github.com/Euro-Office/sdkjs/pull/118)
+* sdkjs: chore(deps): pin dependencies by renovate[bot] in [sdkjs#129](https://github.com/Euro-Office/sdkjs/pull/129)
+* sdkjs: chore(deps): update actions/upload-artifact action to v7 by renovate[bot] in [sdkjs#102](https://github.com/Euro-Office/sdkjs/pull/102)
+* web-apps: i18n(fr): add the 40 missing French strings across all editors by SamsGuamejy in [web-apps#334](https://github.com/Euro-Office/web-apps/pull/334)
+* web-apps: chore(deps): update github/codeql-action action to v4.39.1 by renovate[bot] in [web-apps#355](https://github.com/Euro-Office/web-apps/pull/355)
+* web-apps: chore(deps): update actions/setup-python action to v7.1.0 by renovate[bot] in [web-apps#356](https://github.com/Euro-Office/web-apps/pull/356)
+* web-apps: chore(deps): update dependency webpack to v5.112.1 by renovate[bot] in [web-apps#358](https://github.com/Euro-Office/web-apps/pull/358)
+* web-apps: chore(deps): update dependency webpack to v5.112.2 by renovate[bot] in [web-apps#359](https://github.com/Euro-Office/web-apps/pull/359)
+* web-apps: refactor(common): remove unused Switcher.setThumbPosition by juliusknorr in [web-apps#349](https://github.com/Euro-Office/web-apps/pull/349)
+* web-apps: chore(deps): update dependency webpack-cli to v7.3.0 by renovate[bot] in [web-apps#373](https://github.com/Euro-Office/web-apps/pull/373)
+* web-apps: chore(deps): update dependency webpack-cli to v7.3.1 by renovate[bot] in [web-apps#374](https://github.com/Euro-Office/web-apps/pull/374)
+
+### Compare to v9.3.6
+
+* DesktopEditors: <https://github.com/Euro-Office/DesktopEditors/compare/8b25e8ace5e0...8ab2a23d9425>
+* desktop-apps: <https://github.com/Euro-Office/desktop-apps/compare/7a1297b3172a...7dbcc7b013c5>
+* desktop-sdk: <https://github.com/Euro-Office/desktop-sdk/compare/8cc8d747cb48...fbf9fc440292>
+* core: <https://github.com/Euro-Office/core/compare/a4a1ba1e9c8e...5da2abf0c607>
+* sdkjs: <https://github.com/Euro-Office/sdkjs/compare/40d9b7780f11...a1b8cac5d1bc>
+* web-apps: <https://github.com/Euro-Office/web-apps/compare/ce0ba4954581...f8d4506c130d>
+
+## v9.3.6
+
+### Features
+
+* DesktopEditors: New app icon for NC branding by Aiiaiiio in [DesktopEditors#156](https://github.com/Euro-Office/DesktopEditors/pull/156)
+* desktop-apps: about: render shared About text with build commits by juliusknorr in [desktop-apps#58](https://github.com/Euro-Office/desktop-apps/pull/58)
+* web-apps: about: show build commits and Euro-Office legal notice by juliusknorr in [web-apps#332](https://github.com/Euro-Office/web-apps/pull/332)
+
+### Bug fixes
+
+* DesktopEditors: win: restore app icons and use one arch-aware manifest for editors.exe by rikled in [DesktopEditors#145](https://github.com/Euro-Office/DesktopEditors/pull/145)
+* DesktopEditors: use PAT instead of github app token by rikled in [DesktopEditors#129](https://github.com/Euro-Office/DesktopEditors/pull/129)
+* DesktopEditors: release: consistent Windows and macOS asset names by juliusknorr in [DesktopEditors#157](https://github.com/Euro-Office/DesktopEditors/pull/157)
+* DesktopEditors: linux: set per-brand maintainer in .deb/.rpm metadata by juliusknorr in [DesktopEditors#179](https://github.com/Euro-Office/DesktopEditors/pull/179)
+* desktop-apps: Removing link to OO help center by Aiiaiiio in [desktop-apps#59](https://github.com/Euro-Office/desktop-apps/pull/59)
+* desktop-apps: linux: UI freezes when window is maximized on GNOME Wayland by rikled in [desktop-apps#61](https://github.com/Euro-Office/desktop-apps/pull/61)
+* desktop-apps: win: build projicons launcher as DesktopEditors.exe by rikled in [desktop-apps#62](https://github.com/Euro-Office/desktop-apps/pull/62)
+* desktop-apps: linux: don't send empty current_filter to XDG portal by rikled in [desktop-apps#63](https://github.com/Euro-Office/desktop-apps/pull/63)
+* desktop-apps: package: set Euro-Office as publisher/maintainer by rikled in [desktop-apps#64](https://github.com/Euro-Office/desktop-apps/pull/64)
+* desktop-apps: win: stop installer mistaking OnlyOffice for Euro-Office by rikled in [desktop-apps#67](https://github.com/Euro-Office/desktop-apps/pull/67)
+* desktop-apps: SIGTERM crash on Linux by rikled in [desktop-apps#68](https://github.com/Euro-Office/desktop-apps/pull/68)
+* desktop-apps: win: restore app icons and use one arch-aware manifest for editors.exe by rikled in [desktop-apps#66](https://github.com/Euro-Office/desktop-apps/pull/66)
+* desktop-apps: Keep the event loop running while the XDG portal file dialog is open by rikled in [desktop-apps#69](https://github.com/Euro-Office/desktop-apps/pull/69)
+* desktop-apps: add libxcb-cursor dependency to Linux packages by rikled in [desktop-apps#71](https://github.com/Euro-Office/desktop-apps/pull/71)
+* desktop-apps: new app icon by Aiiaiiio in [desktop-apps#77](https://github.com/Euro-Office/desktop-apps/pull/77)
+* desktop-apps: Hardcoded appname shouldn't override the configured one by Aiiaiiio in [desktop-apps#78](https://github.com/Euro-Office/desktop-apps/pull/78)
+* desktop-sdk: wayland: don't send composed characters as virtual key codes by rikled in [desktop-sdk#18](https://github.com/Euro-Office/desktop-sdk/pull/18)
+* desktop-sdk: SIGTERM crash on Linux by rikled in [desktop-sdk#19](https://github.com/Euro-Office/desktop-sdk/pull/19)
+* desktop-sdk: branding: change default converter application name to Euro-Office by DmySyz in [desktop-sdk#20](https://github.com/Euro-Office/desktop-sdk/pull/20)
+* core: odf: avoid crash on custom shape with empty formula by juliusknorr in [core#161](https://github.com/Euro-Office/core/pull/161)
+* core: linux: stop libgraphics and PdfFile from exporting bundled third-party symbols by rikled in [core#164](https://github.com/Euro-Office/core/pull/164)
+* dictionaries: add missing licences by rikled in [dictionaries#8](https://github.com/Euro-Office/dictionaries/pull/8)
+* dictionaries: add Nextcloud to spellcheck dictionaries for all languages by DmySyz in [dictionaries#10](https://github.com/Euro-Office/dictionaries/pull/10)
+* web-apps: Fixing support and help URLs by Aiiaiiio in [web-apps#335](https://github.com/Euro-Office/web-apps/pull/335)
+* web-apps: de-mobile: keep documents editable on mobile with forceView=false by jpxd in [web-apps#336](https://github.com/Euro-Office/web-apps/pull/336)
+* web-apps: collapse empty icon svgs inflating language menus (#165) by moodyjmz in [web-apps#167](https://github.com/Euro-Office/web-apps/pull/167)
+* web-apps: common: draw svgicon button icons again by bargib in [web-apps#321](https://github.com/Euro-Office/web-apps/pull/321)
+* web-apps: l10n: the diagram viewer in Danish by bargib in [web-apps#328](https://github.com/Euro-Office/web-apps/pull/328)
+* web-apps: theme: hide the accent strip during the slideshow by bargib in [web-apps#346](https://github.com/Euro-Office/web-apps/pull/346)
+
+### Other changes
+
+* DesktopEditors: chore: Preparation for 9.3.5 release by Aiiaiiio in [DesktopEditors#96](https://github.com/Euro-Office/DesktopEditors/pull/96)
+* DesktopEditors: Fix: Update issue template urls by cbossaers in [DesktopEditors#131](https://github.com/Euro-Office/DesktopEditors/pull/131)
+* DesktopEditors: Fix/support links by Aiiaiiio in [DesktopEditors#127](https://github.com/Euro-Office/DesktopEditors/pull/127)
+* DesktopEditors: docs: add install section by juliusknorr in [DesktopEditors#147](https://github.com/Euro-Office/DesktopEditors/pull/147)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#100](https://github.com/Euro-Office/DesktopEditors/pull/100)
+* DesktopEditors: ci: sync workflows from organization templates by eo-robot in [DesktopEditors#130](https://github.com/Euro-Office/DesktopEditors/pull/130)
+* DesktopEditors: build: pass build commits to the About dialog by juliusknorr in [DesktopEditors#121](https://github.com/Euro-Office/DesktopEditors/pull/121)
+* DesktopEditors: ci: treat vX.Y.Z as stable release tag by juliusknorr in [DesktopEditors#98](https://github.com/Euro-Office/DesktopEditors/pull/98)
+* DesktopEditors: ci: split prerelease versions from VERSION.txt by juliusknorr in [DesktopEditors#160](https://github.com/Euro-Office/DesktopEditors/pull/160)
+* DesktopEditors: ci: link release PR artifacts and shorten their retention by juliusknorr in [DesktopEditors#162](https://github.com/Euro-Office/DesktopEditors/pull/162)
+* DesktopEditors: ci: drop the changelog spellcheck and line length rule by juliusknorr in [DesktopEditors#161](https://github.com/Euro-Office/DesktopEditors/pull/161)
+* DesktopEditors: chore(release): v9.3.6-rc.1 by eo-robot in [DesktopEditors#181](https://github.com/Euro-Office/DesktopEditors/pull/181)
+* desktop-apps: Setting execution rights to executable inside tar.xz in the Makefile by atmarc in [desktop-apps#56](https://github.com/Euro-Office/desktop-apps/pull/56)
+* desktop-apps: ci: sync workflows from organization templates by eo-robot in [desktop-apps#60](https://github.com/Euro-Office/desktop-apps/pull/60)
+* desktop-apps: chore(loginpage): remove unused externalcloud.json by juliusknorr in [desktop-apps#65](https://github.com/Euro-Office/desktop-apps/pull/65)
+* desktop-sdk: ci: sync workflows from organization templates by eo-robot in [desktop-sdk#17](https://github.com/Euro-Office/desktop-sdk/pull/17)
+* core: ci(codeql): scan this repository instead of upstream by juliusknorr in [core#162](https://github.com/Euro-Office/core/pull/162)
+* core: ci: sync workflows from organization templates by eo-robot in [core#163](https://github.com/Euro-Office/core/pull/163)
+* sdkjs: chore(deps): update dependency terser to v5.51.2 by renovate[bot] in [sdkjs#73](https://github.com/Euro-Office/sdkjs/pull/73)
+* sdkjs: ci: sync workflows from organization templates by eo-robot in [sdkjs#113](https://github.com/Euro-Office/sdkjs/pull/113)
+* sdkjs: chore(deps): update dependency python to 3.15 by renovate[bot] in [sdkjs#111](https://github.com/Euro-Office/sdkjs/pull/111)
+* sdkjs: chore(deps): update actions/checkout action to v7 by renovate[bot] in [sdkjs#100](https://github.com/Euro-Office/sdkjs/pull/100)
+* dictionaries: ci: sync workflows from organization templates by eo-robot in [dictionaries#11](https://github.com/Euro-Office/dictionaries/pull/11)
+* web-apps: chore(deps): update github/codeql-action action to v4.38.3 by renovate[bot] in [web-apps#325](https://github.com/Euro-Office/web-apps/pull/325)
+* web-apps: chore(deps): update dependency python to 3.15 by renovate[bot] in [web-apps#326](https://github.com/Euro-Office/web-apps/pull/326)
+* web-apps: ci: sync workflows from organization templates by eo-robot in [web-apps#337](https://github.com/Euro-Office/web-apps/pull/337)
+* web-apps: ci: sync workflows from organization templates by eo-robot in [web-apps#338](https://github.com/Euro-Office/web-apps/pull/338)
+* web-apps: chore(deps): update github/codeql-action action to v4.39.0 by renovate[bot] in [web-apps#341](https://github.com/Euro-Office/web-apps/pull/341)
+* web-apps: chore(deps): update dependency webpack to v5.112.0 by renovate[bot] in [web-apps#342](https://github.com/Euro-Office/web-apps/pull/342)
+* web-apps: chore(l10n): update translations by hosted-weblate[bot] in [web-apps#318](https://github.com/Euro-Office/web-apps/pull/318)
+* web-apps: test(i18n): add generic locale parity validation by Dragonk in [web-apps#198](https://github.com/Euro-Office/web-apps/pull/198)
+* web-apps: chore(l10n): update translations by hosted-weblate[bot] in [web-apps#344](https://github.com/Euro-Office/web-apps/pull/344)
+* web-apps: chore(pl): complete Polish mobile locale coverage by Dragonk in [web-apps#199](https://github.com/Euro-Office/web-apps/pull/199)
+* web-apps: chore(pl): complete Polish desktop locale coverage by Dragonk in [web-apps#200](https://github.com/Euro-Office/web-apps/pull/200)
+* document-templates: i18n(da): one prompt for each placeholder in the new presentation by bargib in [document-templates#7](https://github.com/Euro-Office/document-templates/pull/7)
+* document-templates: ci: sync workflows from organization templates by eo-robot in [document-templates#9](https://github.com/Euro-Office/document-templates/pull/9)
+* core-fonts: ci: sync workflows from organization templates by eo-robot in [core-fonts#8](https://github.com/Euro-Office/core-fonts/pull/8)
+* sdkjs-forms: ci: sync workflows from organization templates by eo-robot in [sdkjs-forms#7](https://github.com/Euro-Office/sdkjs-forms/pull/7)
+
+### Compare to v9.3.5-2
+
+* DesktopEditors: <https://github.com/Euro-Office/DesktopEditors/compare/0d20c7d8087d...bbc7aa7f644b>
+* desktop-apps: <https://github.com/Euro-Office/desktop-apps/compare/ef3d935cb433...7a1297b3172a>
+* desktop-sdk: <https://github.com/Euro-Office/desktop-sdk/compare/0d3bb837bab4...8cc8d747cb48>
+* core: <https://github.com/Euro-Office/core/compare/5a33ce6c4a63...a4a1ba1e9c8e>
+* sdkjs: <https://github.com/Euro-Office/sdkjs/compare/0cde84e8dbfb...40d9b7780f11>
+* dictionaries: <https://github.com/Euro-Office/dictionaries/compare/08d46f8631b8...0020f5ed5174>
+* web-apps: <https://github.com/Euro-Office/web-apps/compare/51c706eb6196...ce0ba4954581>
+* document-templates: <https://github.com/Euro-Office/document-templates/compare/554851735b1f...40cc88d509ba>
+* core-fonts: <https://github.com/Euro-Office/core-fonts/compare/2de90688e07e...9cd64d6eedc7>
+* sdkjs-forms: <https://github.com/Euro-Office/sdkjs-forms/compare/e7859d1d421f...5c2f5a010dae>
+
+## v9.3.6-rc.1
+
+### Features
+
+* DesktopEditors: New app icon for NC branding by Aiiaiiio in [DesktopEditors#156](https://github.com/Euro-Office/DesktopEditors/pull/156)
+* desktop-apps: about: render shared About text with build commits by juliusknorr in [desktop-apps#58](https://github.com/Euro-Office/desktop-apps/pull/58)
+* web-apps: about: show build commits and Euro-Office legal notice by juliusknorr in [web-apps#332](https://github.com/Euro-Office/web-apps/pull/332)
+
+### Bug fixes
+
+* DesktopEditors: win: restore app icons and use one arch-aware manifest for editors.exe by rikled in [DesktopEditors#145](https://github.com/Euro-Office/DesktopEditors/pull/145)
+* DesktopEditors: use PAT instead of github app token by rikled in [DesktopEditors#129](https://github.com/Euro-Office/DesktopEditors/pull/129)
+* DesktopEditors: release: consistent Windows and macOS asset names by juliusknorr in [DesktopEditors#157](https://github.com/Euro-Office/DesktopEditors/pull/157)
+* DesktopEditors: linux: set per-brand maintainer in .deb/.rpm metadata by juliusknorr in [DesktopEditors#179](https://github.com/Euro-Office/DesktopEditors/pull/179)
+* desktop-apps: Removing link to OO help center by Aiiaiiio in [desktop-apps#59](https://github.com/Euro-Office/desktop-apps/pull/59)
+* desktop-apps: linux: UI freezes when window is maximized on GNOME Wayland by rikled in [desktop-apps#61](https://github.com/Euro-Office/desktop-apps/pull/61)
+* desktop-apps: win: build projicons launcher as DesktopEditors.exe by rikled in [desktop-apps#62](https://github.com/Euro-Office/desktop-apps/pull/62)
+* desktop-apps: linux: don't send empty current_filter to XDG portal by rikled in [desktop-apps#63](https://github.com/Euro-Office/desktop-apps/pull/63)
+* desktop-apps: package: set Euro-Office as publisher/maintainer by rikled in [desktop-apps#64](https://github.com/Euro-Office/desktop-apps/pull/64)
+* desktop-apps: win: stop installer mistaking OnlyOffice for Euro-Office by rikled in [desktop-apps#67](https://github.com/Euro-Office/desktop-apps/pull/67)
+* desktop-apps: SIGTERM crash on Linux by rikled in [desktop-apps#68](https://github.com/Euro-Office/desktop-apps/pull/68)
+* desktop-apps: win: restore app icons and use one arch-aware manifest for editors.exe by rikled in [desktop-apps#66](https://github.com/Euro-Office/desktop-apps/pull/66)
+* desktop-apps: Keep the event loop running while the XDG portal file dialog is open by rikled in [desktop-apps#69](https://github.com/Euro-Office/desktop-apps/pull/69)
+* desktop-apps: add libxcb-cursor dependency to Linux packages by rikled in [desktop-apps#71](https://github.com/Euro-Office/desktop-apps/pull/71)
+* desktop-apps: new app icon by Aiiaiiio in [desktop-apps#77](https://github.com/Euro-Office/desktop-apps/pull/77)
+* desktop-apps: Hardcoded appname shouldn't override the configured one by Aiiaiiio in [desktop-apps#78](https://github.com/Euro-Office/desktop-apps/pull/78)
+* desktop-sdk: wayland: don't send composed characters as virtual key codes by rikled in [desktop-sdk#18](https://github.com/Euro-Office/desktop-sdk/pull/18)
+* desktop-sdk: SIGTERM crash on Linux by rikled in [desktop-sdk#19](https://github.com/Euro-Office/desktop-sdk/pull/19)
+* desktop-sdk: branding: change default converter application name to Euro-Office by DmySyz in [desktop-sdk#20](https://github.com/Euro-Office/desktop-sdk/pull/20)
+* core: odf: avoid crash on custom shape with empty formula by juliusknorr in [core#161](https://github.com/Euro-Office/core/pull/161)
+* core: linux: stop libgraphics and PdfFile from exporting bundled third-party symbols by rikled in [core#164](https://github.com/Euro-Office/core/pull/164)
+* dictionaries: add missing licences by rikled in [dictionaries#8](https://github.com/Euro-Office/dictionaries/pull/8)
+* dictionaries: add Nextcloud to spellcheck dictionaries for all languages by DmySyz in [dictionaries#10](https://github.com/Euro-Office/dictionaries/pull/10)
+* web-apps: Fixing support and help URLs by Aiiaiiio in [web-apps#335](https://github.com/Euro-Office/web-apps/pull/335)
+* web-apps: de-mobile: keep documents editable on mobile with forceView=false by jpxd in [web-apps#336](https://github.com/Euro-Office/web-apps/pull/336)
+* web-apps: collapse empty icon svgs inflating language menus (#165) by moodyjmz in [web-apps#167](https://github.com/Euro-Office/web-apps/pull/167)
+* web-apps: common: draw svgicon button icons again by bargib in [web-apps#321](https://github.com/Euro-Office/web-apps/pull/321)
+* web-apps: l10n: the diagram viewer in Danish by bargib in [web-apps#328](https://github.com/Euro-Office/web-apps/pull/328)
+* web-apps: theme: hide the accent strip during the slideshow by bargib in [web-apps#346](https://github.com/Euro-Office/web-apps/pull/346)
+
+### Other changes
+
+* DesktopEditors: chore: Preparation for 9.3.5 release by Aiiaiiio in [DesktopEditors#96](https://github.com/Euro-Office/DesktopEditors/pull/96)
+* DesktopEditors: Fix: Update issue template urls by cbossaers in [DesktopEditors#131](https://github.com/Euro-Office/DesktopEditors/pull/131)
+* DesktopEditors: Fix/support links by Aiiaiiio in [DesktopEditors#127](https://github.com/Euro-Office/DesktopEditors/pull/127)
+* DesktopEditors: docs: add install section by juliusknorr in [DesktopEditors#147](https://github.com/Euro-Office/DesktopEditors/pull/147)
+* DesktopEditors: chore: update submodules to latest main branch by rikled in [DesktopEditors#100](https://github.com/Euro-Office/DesktopEditors/pull/100)
+* DesktopEditors: ci: sync workflows from organization templates by eo-robot in [DesktopEditors#130](https://github.com/Euro-Office/DesktopEditors/pull/130)
+* DesktopEditors: build: pass build commits to the About dialog by juliusknorr in [DesktopEditors#121](https://github.com/Euro-Office/DesktopEditors/pull/121)
+* DesktopEditors: ci: treat vX.Y.Z as stable release tag by juliusknorr in [DesktopEditors#98](https://github.com/Euro-Office/DesktopEditors/pull/98)
+* DesktopEditors: ci: split prerelease versions from VERSION.txt by juliusknorr in [DesktopEditors#160](https://github.com/Euro-Office/DesktopEditors/pull/160)
+* DesktopEditors: ci: link release PR artifacts and shorten their retention by juliusknorr in [DesktopEditors#162](https://github.com/Euro-Office/DesktopEditors/pull/162)
+* DesktopEditors: ci: drop the changelog spellcheck and line length rule by juliusknorr in [DesktopEditors#161](https://github.com/Euro-Office/DesktopEditors/pull/161)
+* desktop-apps: Setting execution rights to executable inside tar.xz in the Makefile by atmarc in [desktop-apps#56](https://github.com/Euro-Office/desktop-apps/pull/56)
+* desktop-apps: ci: sync workflows from organization templates by eo-robot in [desktop-apps#60](https://github.com/Euro-Office/desktop-apps/pull/60)
+* desktop-apps: chore(loginpage): remove unused externalcloud.json by juliusknorr in [desktop-apps#65](https://github.com/Euro-Office/desktop-apps/pull/65)
+* desktop-sdk: ci: sync workflows from organization templates by eo-robot in [desktop-sdk#17](https://github.com/Euro-Office/desktop-sdk/pull/17)
+* core: ci(codeql): scan this repository instead of upstream by juliusknorr in [core#162](https://github.com/Euro-Office/core/pull/162)
+* core: ci: sync workflows from organization templates by eo-robot in [core#163](https://github.com/Euro-Office/core/pull/163)
+* sdkjs: chore(deps): update dependency terser to v5.51.2 by renovate[bot] in [sdkjs#73](https://github.com/Euro-Office/sdkjs/pull/73)
+* sdkjs: ci: sync workflows from organization templates by eo-robot in [sdkjs#113](https://github.com/Euro-Office/sdkjs/pull/113)
+* sdkjs: chore(deps): update dependency python to 3.15 by renovate[bot] in [sdkjs#111](https://github.com/Euro-Office/sdkjs/pull/111)
+* sdkjs: chore(deps): update actions/checkout action to v7 by renovate[bot] in [sdkjs#100](https://github.com/Euro-Office/sdkjs/pull/100)
+* dictionaries: ci: sync workflows from organization templates by eo-robot in [dictionaries#11](https://github.com/Euro-Office/dictionaries/pull/11)
+* web-apps: chore(deps): update github/codeql-action action to v4.38.3 by renovate[bot] in [web-apps#325](https://github.com/Euro-Office/web-apps/pull/325)
+* web-apps: chore(deps): update dependency python to 3.15 by renovate[bot] in [web-apps#326](https://github.com/Euro-Office/web-apps/pull/326)
+* web-apps: ci: sync workflows from organization templates by eo-robot in [web-apps#337](https://github.com/Euro-Office/web-apps/pull/337)
+* web-apps: ci: sync workflows from organization templates by eo-robot in [web-apps#338](https://github.com/Euro-Office/web-apps/pull/338)
+* web-apps: chore(deps): update github/codeql-action action to v4.39.0 by renovate[bot] in [web-apps#341](https://github.com/Euro-Office/web-apps/pull/341)
+* web-apps: chore(deps): update dependency webpack to v5.112.0 by renovate[bot] in [web-apps#342](https://github.com/Euro-Office/web-apps/pull/342)
+* web-apps: chore(l10n): update translations by hosted-weblate[bot] in [web-apps#318](https://github.com/Euro-Office/web-apps/pull/318)
+* web-apps: test(i18n): add generic locale parity validation by Dragonk in [web-apps#198](https://github.com/Euro-Office/web-apps/pull/198)
+* web-apps: chore(l10n): update translations by hosted-weblate[bot] in [web-apps#344](https://github.com/Euro-Office/web-apps/pull/344)
+* web-apps: chore(pl): complete Polish mobile locale coverage by Dragonk in [web-apps#199](https://github.com/Euro-Office/web-apps/pull/199)
+* web-apps: chore(pl): complete Polish desktop locale coverage by Dragonk in [web-apps#200](https://github.com/Euro-Office/web-apps/pull/200)
+* document-templates: i18n(da): one prompt for each placeholder in the new presentation by bargib in [document-templates#7](https://github.com/Euro-Office/document-templates/pull/7)
+* document-templates: ci: sync workflows from organization templates by eo-robot in [document-templates#9](https://github.com/Euro-Office/document-templates/pull/9)
+* core-fonts: ci: sync workflows from organization templates by eo-robot in [core-fonts#8](https://github.com/Euro-Office/core-fonts/pull/8)
+* sdkjs-forms: ci: sync workflows from organization templates by eo-robot in [sdkjs-forms#7](https://github.com/Euro-Office/sdkjs-forms/pull/7)
+
+### Compare to v9.3.5-2
+
+* DesktopEditors: <https://github.com/Euro-Office/DesktopEditors/compare/0d20c7d8087d...38c63bb5099b>
+* desktop-apps: <https://github.com/Euro-Office/desktop-apps/compare/ef3d935cb433...7a1297b3172a>
+* desktop-sdk: <https://github.com/Euro-Office/desktop-sdk/compare/0d3bb837bab4...8cc8d747cb48>
+* core: <https://github.com/Euro-Office/core/compare/5a33ce6c4a63...a4a1ba1e9c8e>
+* sdkjs: <https://github.com/Euro-Office/sdkjs/compare/0cde84e8dbfb...40d9b7780f11>
+* dictionaries: <https://github.com/Euro-Office/dictionaries/compare/08d46f8631b8...0020f5ed5174>
+* web-apps: <https://github.com/Euro-Office/web-apps/compare/51c706eb6196...ce0ba4954581>
+* document-templates: <https://github.com/Euro-Office/document-templates/compare/554851735b1f...40cc88d509ba>
+* core-fonts: <https://github.com/Euro-Office/core-fonts/compare/2de90688e07e...9cd64d6eedc7>
+* sdkjs-forms: <https://github.com/Euro-Office/sdkjs-forms/compare/e7859d1d421f...5c2f5a010dae>
+
 ## 9.3.5
 
 ### New features

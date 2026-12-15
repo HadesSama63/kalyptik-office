@@ -15,6 +15,7 @@
 #   7. rubans et typographie     kalyptik/theme/ribbon/
 #   8. polices                   kalyptik/fonts/
 #   9. modules (extensions)      kalyptik/modules/  -> build/kalyptik-plugins/
+#  10. licence                   kalyptik/MODIFICATIONS.txt -> MODIFICATIONS.txt (NOTICE des paquets)
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 PYTHON=$(command -v python3 || command -v python)
@@ -79,5 +80,13 @@ for dir in kalyptik/modules/*/; do
   (cd "$dir" && tar --exclude=tests --exclude='*.svg' -cf - .) | tar -xf - -C "build/kalyptik-plugins/$guid"
   echo "   $(basename "$dir") -> $guid"
 done
+
+echo "== 10. Licence : modifications de Kalyptik Office"
+# L'AGPL demande de signaler les modifications : notre bloc rejoint le
+# MODIFICATIONS.txt d'Euro-Office, repris dans le NOTICE de chaque paquet.
+if ! grep -q "Modifications to Kalyptik Office" MODIFICATIONS.txt; then
+  cat kalyptik/MODIFICATIONS.txt >> MODIFICATIONS.txt
+fi
+echo "   MODIFICATIONS.txt complété"
 
 echo "Kalyptik Office appliqué."
